@@ -2,7 +2,6 @@ package com.finance.backend.service;
 
 import com.finance.backend.dto.CategoryDto;
 import com.finance.backend.model.Category;
-import com.finance.backend.model.OperationType;
 import com.finance.backend.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
