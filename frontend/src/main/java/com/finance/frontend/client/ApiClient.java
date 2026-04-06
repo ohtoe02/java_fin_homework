@@ -49,7 +49,7 @@ public class ApiClient {
             requestBuilder.header("Authorization", authHeader);
         }
 
-        HttpResponse<String> response = httpClient.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response = httpClient.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString(java.nio.charset.StandardCharsets.UTF_8));
         if (response.statusCode() >= 400) {
             throw new RuntimeException("HTTP Error: " + response.statusCode() + " - " + response.body());
         }
@@ -67,7 +67,7 @@ public class ApiClient {
             requestBuilder.header("Authorization", authHeader);
         }
 
-        HttpResponse<String> response = httpClient.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response = httpClient.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString(java.nio.charset.StandardCharsets.UTF_8));
         if (response.statusCode() >= 400) {
             throw new RuntimeException("HTTP Error: " + response.statusCode() + " - " + response.body());
         }

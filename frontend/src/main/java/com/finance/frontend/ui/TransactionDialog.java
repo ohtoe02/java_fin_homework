@@ -79,6 +79,10 @@ public class TransactionDialog {
         Button submitBtn = new Button("Сохранить");
         submitBtn.setOnAction(e -> {
             try {
+                if (categoryBox.getValue() == null) {
+                    errorLabel.setText("Выберите категорию!");
+                    return;
+                }
                 TransactionDto dto = TransactionDto.builder()
                         .amount(new BigDecimal(amountField.getText()))
                         .date(datePicker.getValue())
