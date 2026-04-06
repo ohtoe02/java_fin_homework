@@ -1,4 +1,4 @@
-version: '3.8'
+
 
 services:
   postgres:
@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: finance_password
       POSTGRES_DB: finance_db
     ports:
-      - "5432:5432"
+      - "5443:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
@@ -19,9 +19,9 @@ services:
       context: ./backend
     container_name: finance_backend
     ports:
-      - "8080:8080"
+      - "8085:8080"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/finance_db
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5443/finance_db
     depends_on:
       - postgres
 

@@ -61,7 +61,7 @@ public class MainScreen {
         dateCol.setPrefWidth(100);
         
         TableColumn<TransactionDto, String> typeCol = new TableColumn<>("Тип");
-        typeCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getType().name()));
+        typeCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getType().toString()));
         typeCol.setPrefWidth(100);
 
         TableColumn<TransactionDto, String> catCol = new TableColumn<>("Категория");

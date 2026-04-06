@@ -1,5 +1,7 @@
 package com.finance.backend.service;
 
+import com.finance.backend.dto.RegistrationDto;
+import com.finance.backend.dto.UserDto;
 import com.finance.backend.model.Role;
 import com.finance.backend.model.User;
 import com.finance.backend.repository.UserRepository;
@@ -29,29 +31,41 @@ class UserServiceTest {
     private UserService userService;
 
     @Test
-    void testRegisterUser() {
+    void testRegister() {
         when(userRepository.findByUsername("testuser")).thenReturn(Optional.empty());
         when(passwordEncoder.encode("password")).thenReturn("encoded_pass");
-        
-        User savedUser = new User();
-        savedUser.setId(1L);
-        savedUser.setUsername("testuser");
-        savedUser.setPassword("encoded_pass");
-        savedUser.setRole(Role.USER);
-        
+
+        User savedUser = User.builder()
+                .id(1L)
+                .username("testuser")
+                .password("encoded_pass")
+                .role(Role.USER)
+                .active(true)
+                .build();
+
         when(userRepository.save(any(User.class))).thenReturn(savedUser);
 
-        User result = userService.registerUser("testuser", "password");
+        RegistrationDto dto = new RegistrationDto();
+        dto.setUsername("testuser");
+        dto.setPassword("password");
+
+        UserDto result = userService.register(dto);
 
         assertNotNull(result);
         assertEquals("testuser", result.getUsername());
         assertEquals(Role.USER, result.getRole());
+        assertTrue(result.isActive());
         verify(userRepository, times(1)).save(any(User.class));
     }
-    
+
     @Test
-    void testRegisterUser_UserExists() {
+    void testRegister_UserExists() {
         when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(new User()));
-        assertThrows(RuntimeException.class, () -> userService.registerUser("testuser", "password"));
+        
+        RegistrationDto dto = new RegistrationDto();
+        dto.setUsername("testuser");
+        dto.setPassword("password");
+
+        assertThrows(IllegalArgumentException.class, () -> userService.register(dto));
     }
 }
